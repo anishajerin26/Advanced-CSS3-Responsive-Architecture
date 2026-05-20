@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Interactive Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#07070a;
+      --card:#121218;
+      --text:#ffffff;
+      --muted:#9a9aa5;
+      --accent:#ff6b3d;
+      --accent2:#6c63ff;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    canvas{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(12px);
+      background:rgba(0,0,0,0.25);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    nav h1{
+      font-family:'Syne',sans-serif;
+      font-size:28px;
+      color:var(--accent);
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0;
+      height:2px;
+      background:var(--accent);
+      transition:0.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    section{
+      padding:120px 8%;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:60px;
+      position:relative;
+    }
+
+    .hero-left h2{
+      font-family:'Syne',sans-serif;
+      font-size:clamp(3rem,8vw,7rem);
+      line-height:0.95;
+      margin-bottom:20px;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-left p{
+      max-width:550px;
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:30px;
+      font-size:18px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:40px;
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#ff8c66);
+      box-shadow:0 0 30px rgba(255,107,61,0.35);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.04);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.04);
+    }
+
+    .hero-right{
+      position:relative;
+    }
+
+    .glass-card{
+      width:380px;
+      height:500px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:40px;
+      backdrop-filter:blur(18px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:110px;
+      font-family:'Syne',sans-serif;
+      color:white;
+      box-shadow:0 20px 80px rgba(0,0,0,0.45);
+      position:relative;
+      overflow:hidden;
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .glass-card::before{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:radial-gradient(circle,var(--accent),transparent);
+      top:-50px;
+      right:-50px;
+      opacity:0.5;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-18px)}
+    }
+
+    .floating{
+      position:absolute;
+      padding:15px 20px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      animation:float2 4s ease-in-out infinite;
+    }
+
+    .floating.one{top:40px;left:-40px;}
+    .floating.two{bottom:80px;right:-30px;animation-delay:1s}
+
+    @keyframes float2{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    .title{
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2rem,5vw,4rem);
+      margin-bottom:50px;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:30px;
+      padding:30px;
+      transition:0.5s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.08),transparent);
+      transform:translateX(-100%);
+      transition:0.8s;
+    }
+
+    .project-card:hover::before{
+      transform:translateX(100%);
+    }
+
+    .project-card:hover{
+      transform:translateY(-12px) rotateX(4deg);
+      border-color:rgba(255,107,61,0.4);
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .project-card h3{
+      margin:20px 0 15px;
+      font-size:24px;
+    }
+
+    .project-card p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .icon{
+      font-size:50px;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:25px;
+    }
+
+    .skill{
+      padding:30px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.04);
+      text-align:center;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .skill:hover{
+      transform:scale(1.05);
+      background:linear-gradient(135deg,rgba(255,107,61,0.15),rgba(108,99,255,0.15));
+    }
+
+    .skill h4{
+      margin-top:15px;
+      font-size:20px;
+    }
+
+    .contact-box{
+      background:linear-gradient(135deg,rgba(255,107,61,0.15),rgba(108,99,255,0.12));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:40px;
+      padding:60px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .contact-box p{
+      color:var(--muted);
+      margin:20px auto 30px;
+      max-width:600px;
+      line-height:1.8;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#888;
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:140px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .glass-card{
+        width:290px;
+        height:380px;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <h1>AM.</h1>
+
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+
+  <div class="hero-left">
+    <h2>
+      Crafting <span class="gradient">Future</span><br>
+      Digital Experiences
+    </h2>
+
+    <p>
+      I'm Alex Mercer — a creative frontend engineer and UI designer focused on building immersive, animated and unforgettable web experiences.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">Explore Projects</a>
+      <a href="#contact" class="btn btn-secondary">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="glass-card">AM</div>
+
+    <div class="floating one">
+      ⚡ Interactive UI
+    </div>
+
+    <div class="floating two">
+      🚀 Creative Developer
+    </div>
+  </div>
+
+</section>
+
+<section id="projects">
+  <h2 class="title">Featured Projects</h2>
+
+  <div class="projects">
+
+    <div class="project-card">
+      <div class="icon">🌌</div>
+      <h3>3D Portfolio</h3>
+      <p>
+        A cinematic interactive portfolio with WebGL animations and smooth scrolling experiences.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="icon">🤖</div>
+      <h3>AI Dashboard</h3>
+      <p>
+        Real-time AI analytics platform built using React, Node.js and modern UX principles.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="icon">🎵</div>
+      <h3>Music Experience</h3>
+      <p>
+        Interactive music collaboration app with immersive visual feedback and live sync.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="title">Skills & Technologies</h2>
+
+  <div class="skills">
+    <div class="skill">
+      ⚛️
+      <h4>React</h4>
+    </div>
+
+    <div class="skill">
+      🎨
+      <h4>UI/UX</h4>
+    </div>
+
+    <div class="skill">
+      🚀
+      <h4>Next.js</h4>
+    </div>
+
+    <div class="skill">
+      🟦
+      <h4>TypeScript</h4>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h2 class="title">Let's Build Something Amazing</h2>
+
+    <p>
+      Looking for a creative developer who can design immersive digital products with smooth animations and modern UI experiences?
+    </p>
+
+    <a href="#" class="btn btn-primary">Start a Project</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Alex Mercer — Creative Interactive Portfolio
+</footer>
+
+<script>
+  // PARTICLE BACKGROUND
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+
+  for(let i=0;i<80;i++){
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*2+1,
+      dx:(Math.random()-0.5)*0.5,
+      dy:(Math.random()-0.5)*0.5
+    });
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+      p.x += p.dx;
+      p.y += p.dy;
+
+      if(p.x<0 || p.x>canvas.width) p.dx*=-1;
+      if(p.y<0 || p.y>canvas.height) p.dy*=-1;
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.5)';
+      ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  // MOUSE PARALLAX
+  document.addEventListener('mousemove',(e)=>{
+    const x = (window.innerWidth/2 - e.pageX)/30;
+    const y = (window.innerHeight/2 - e.pageY)/30;
+
+    document.querySelector('.glass-card').style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+</script>
+
+</body>
+</html>
